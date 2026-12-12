@@ -4,12 +4,12 @@ A GitHub-only catalog for VitaGDPS-1p0. The Vita reads this repository over HTTP
 
 ## Play
 
-Keep your existing ux0:data/GD1 files. Install VitaGDPS-1p0, open the editor menu and use Search. Try **Sky Run** or ID **34431234**. Most Recent lists the published catalog. Use Get It to download. Quick searches share one catalog. Rankings, difficulty filtering and ratings are not implemented. Empty results can display the game's original connection error. GitHub caching and in-game caching can delay updates.
+Keep your existing ux0:data/vitagdps files. Install VitaGDPS-1p0, open the editor menu and use Search. Try **Sky Run** or ID **34431234**. Most Recent lists the published catalog. Use Get It to download. Quick searches share one catalog. Rankings, difficulty filtering and ratings are not implemented. Empty results can display the game's original connection error. GitHub caching and in-game caching can delay updates.
 
 ## Submit a level
 
 1. Create a GitHub token on your own account. If you own this repository, use a fine-grained token limited to this repository with **Issues read and write**. For a regular player, use a classic personal access token with only **public_repo**. GitHub limits fine-grained token contributions to repositories the user can manage, and the classic scope covers public repositories accessible to your account.
-2. Save just the token in `ux0:data/GD1/github-token.txt`. It is stored as plain text, so keep the file private and exclude it from shared datafiles and backups that others can access.
+2. Save just the token in `ux0:data/vitagdps/github-token.txt`. It is stored as plain text, so keep the file private and exclude it from shared datafiles and backups that others can access.
 3. Create and verify your level, then select **Share Level**. The Vita sends the token over HTTPS to the GitHub Issues API. Press SELECT to see submission status. The original game may still display an upload error because it has no pending-review state.
 4. Submissions from the repository owner publish after validation. The owner can approve any valid pending issue with `/publish`. Issues are public and published levels are credited to the submitter's GitHub login. The PSN Online ID stays local.
 

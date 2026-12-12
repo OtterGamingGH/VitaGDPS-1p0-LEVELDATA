@@ -54,7 +54,10 @@
         "y": 9.0,
         "newY": "74",
         "newObject": 11,
-        "requiresPlaytest": true
+        "requiresPlaytest": true,
+        "shiftX": -15,
+        "finalX": 20700,
+        "reason": "User-reported portal timing adjustment"
       }
     ],
     "sourceSHA256": "6e73a9a9ce58b1639a9b5eea9eb4d6edf221b76d1150163e7e22021a2c258162",
@@ -221,7 +224,10 @@
         "y": 11.0,
         "newY": "76",
         "newObject": 11,
-        "requiresPlaytest": true
+        "requiresPlaytest": true,
+        "shiftX": -15,
+        "finalX": 22936,
+        "reason": "User-reported portal timing adjustment"
       }
     ],
     "sourceSHA256": "2451820ff77f55dcc765698b00d2986e5b4a2c23739fdb9c4f52028f4436f02a",

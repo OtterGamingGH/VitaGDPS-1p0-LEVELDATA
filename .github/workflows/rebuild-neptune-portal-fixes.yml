@@ -1,0 +1,33 @@
+name: Rebuild Neptune v2 portal playtest fixes
+on:
+  push:
+    branches:
+      - fix/neptune-blue-portals-83pct
+    paths:
+      - tools/convert_neptune_v2.py
+      - tools/rebuild_neptune_v2.py
+      - .github/workflows/rebuild-neptune-portal-fixes.yml
+permissions: {}
+jobs:
+  verify-and-rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: fix/neptune-blue-portals-83pct
+      - name: Rebuild Neptune v2 levels and assert only requested portals moved
+        run: python3 tools/rebuild_neptune_v2.py
+      - name: Revalidate GD1 format, metadata digests and generated download files
+        run: node publish.mjs --rebuild
+      - name: Commit only audited generated output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- levels conversion-reports/neptune-v2.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Shift two Neptune v2 inverted gravity portals left by 15 units"
+            git push origin HEAD:fix/neptune-blue-portals-83pct
+          fi

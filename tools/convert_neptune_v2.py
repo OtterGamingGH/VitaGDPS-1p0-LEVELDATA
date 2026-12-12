@@ -20,6 +20,9 @@ NAMES = {
 MAP = {62:40, 73:5, 83:1, 90:1, 91:2, 92:3, 93:4,
        94:5, 95:6, 96:7, 103:39}
 DECOR = {50,54,58,59,110,236}
+# User-reported gameplay fixes, in editor units (half-block / 15px left).
+# Keys identify original blue pad coordinates, not arbitrary 1.0 portals.
+PORTAL_X_NUDGES = {(61982,20715,9): -15, (79275,22951,11): -15}
 HEADER = ("kS1","kS2","kS3","kS4","kS5","kS6","kA1")
 PROPS = {str(n) for n in range(1,11)}
 SOURCE_DIR = Path("sources/neptune-v2")
@@ -90,6 +93,7 @@ def convert(level_id):
         prev_cluster = (x,cluster)
     counts, deleted, lost = collections.Counter(),collections.Counter(),collections.Counter()
     result,pads=[],[]
+    applied_nudges = []
     pending=events[:]
     for obj in src:
         oid = int(obj["1"])
@@ -115,16 +119,30 @@ def convert(level_id):
                 deleted["67-cluster-duplicate"] += 1
                 continue
             dst["1"] = str(e["portal"])
+            nudge_key = (level_id,int(x),int(y))
+            dx = PORTAL_X_NUDGES.get(nudge_key,0)
+            if dx:
+                if e["portal"] != 11:
+                    raise ValueError(f"{level_id}: intended blue portal is not inverted")
+                dst["2"] = str(int(x + dx))
+                applied_nudges.append(nudge_key)
             new_y = y-65 if obj.get("5")=="1" else y+65
             dst["3"] = str(int(new_y)) if new_y.is_integer() else str(new_y)
             dst.pop("5",None)
             dst.pop("6",None)
             counts[f"67>{e['portal']}"] += 1
-            pads.append({"x":x,"y":y,"newY":dst["3"],"newObject":e["portal"],
-                         "requiresPlaytest":True})
+            entry = {"x":x,"y":y,"newY":dst["3"],"newObject":e["portal"],
+                     "requiresPlaytest":True}
+            if dx:
+                entry.update({"shiftX":dx,"finalX":int(x+dx),
+                              "reason":"User-reported portal timing adjustment"})
+            pads.append(entry)
         if not {"1","2","3"} <= set(dst):
             raise ValueError(f"{level_id}: missing coordinates")
         result.append(dst)
+    expected_nudges = [k for k in PORTAL_X_NUDGES if k[0] == level_id]
+    if sorted(applied_nudges) != sorted(expected_nudges):
+        raise ValueError(f"{level_id}: expected blue gravity portal shift not applied exactly once")
     geometry = encode(out_header)+";"+";".join(map(encode,result))+";"
     if len(geometry)>98304 or len(result)>5000:
         raise ValueError(f"{level_id}: GD1 size/object limit")

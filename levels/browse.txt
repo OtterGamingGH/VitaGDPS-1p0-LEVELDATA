@@ -1,4 +1,3 @@
-261212010|test|OtterGamingGH|CAN I UPLOAD|0|0|0|0|0|0|0
 261212003|stereo madness v2|MrArchiver|Original by Neptune. Converted to GD 1.0 (untested)|0|3|2|0|1|0|0
 261212004|Back on Track v2|MrArchiver|Original by Neptune. GD 1.0 conversion. Adjusted ending|1|3|3|0|0|1|5
 261212005|Polargeist v2|MrArchiver|Original by Neptune. Converted to GD 1.0 (untested)|2|3|3|0|1|0|0

@@ -1,5 +1,7 @@
 # VitaGDPS-1p0
 
+**VitaGDPS is currently unreleased and under development.**
+
 A GitHub-only catalog for VitaGDPS-1p0. The Vita reads this repository over HTTPS. Levels remain available while their creators are offline. No separate server, relay, Cloudflare account or client configuration is required for downloads.
 
 ## Play

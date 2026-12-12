@@ -86,17 +86,18 @@ export function decode(body,author) {
 
 export function publish(issue) {
   check(!issue.pull_request && Number.isSafeInteger(issue.number) && issue.number>0);
+  check(issue.user?.type==='User' && Number.isSafeInteger(issue.user.id) && issue.user.id>0);
   const {m,level}=decode(issue.body,issue.user.login);
   const index=read(indexPath);
   const existing=index.find(row=>row.id===m.id || row.issue===issue.number);
   if(existing) check(existing.digest===m.digest && !existing.hidden);
   else {
     const day=new Date().toISOString().slice(0,10);
-    check(index.length<2000 && index.filter(r=>r.day===day && r.author===m.author).length<10);
+    check(index.length<2000 && index.filter(r=>r.day===day && (r.userId==null ? r.author===m.author : r.userId===issue.user.id)).length<10);
     const path='levels/'+m.id+'.json';
     check(!fs.existsSync(path) && !fs.existsSync('levels/'+m.id+'.gd1'));
     write(path,level);
-    index.unshift({...m,day,issue:issue.number});
+    index.unshift({...m,day,issue:issue.number,userId:issue.user.id});
   }
   render(index);
   write(indexPath,index);
@@ -138,7 +139,10 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
     }
     const isOwner = (entry) => entry?.author_association === 'OWNER' &&
       entry?.user?.id === 315025075;
-    const automatic = event.action === 'opened' && isOwner(event.issue);
+    const automatic = event.action === 'opened' &&
+      event.issue?.user?.type === 'User' &&
+      event.sender?.id === event.issue.user.id &&
+      event.issue.body?.startsWith('GD1v1 ');
     const approved = event.action === 'created' && isOwner(event.comment) &&
       event.comment.body === '/publish';
     check(event.repository.full_name === 'OtterGamingGH/VitaGDPS-1p0-LEVELDATA' &&

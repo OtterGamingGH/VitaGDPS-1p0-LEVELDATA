@@ -1,0 +1,110 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {inflateSync} from 'node:zlib';
+import {pathToFileURL} from 'node:url';
+const check=(x)=>{if(!x) throw Error("Invalid GD1 submission or catalog");};
+const hash=s=>createHash("sha256").update(s).digest("hex");
+const numeric = s => /^[1-9][0-9]{4,8}$/.test(s);
+const safe = (s,n) => typeof s==='string' && s.length<=n && /^[ -~]+$/.test(s) && !/[#:|~&<>]/.test(s);
+function metadata(m) {
+  check(numeric(m.id) && safe(m.title,31) && safe(m.author,23) && safe(m.desc,127)
+    && /^[0-6]$/.test(m.song) && /^[0-4]$/.test(m.length));
+}
+export function geometry(s) {
+  check(s && s.length<=98304 && s.endsWith(';') && /^[0-9kAS,;.\-]+$/.test(s));
+  const rows=s.slice(0,-1).split(';');
+  check(rows.length>=2 && rows.length<=5001);
+  for (let i=0;i<rows.length;i++) {
+    const a=rows[i].split(',');
+    check(a.length<=20 && !(a.length%2));
+    let mask=0;
+    for (let j=0;j<a.length;j+=2) {
+      const key=a[j], value=a[j+1];
+      check(i ? /^([1-9]|10)$/.test(key) : /^k(S[1-6]|A1)$/.test(key));
+      const k=i ? +key : key==='kA1'?7:+key[2];
+      check(!(mask & (1<<k)));
+      mask|=1<<k;
+      check(value.length<=12 && /^-?\d+(\.\d+)?$/.test(value));
+      const v=+value;
+      check(Math.abs(v)<=100000);
+      if (!i) check(Number.isInteger(v) && v>=0 && v<=(k===7?6:255));
+      if (i && k===1) check(Number.isInteger(v) && v>=1 && v<=41);
+      if (i && k===2) check(v>=0 && v<=60000);
+      if (i && k===3) check(v>=-1024 && v<=5000);
+    }
+    check(i ? (mask&14)===14 : mask===254);
+  }
+}
+
+const indexPath='levels/index.json';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const write=(p,v)=>fs.writeFileSync(p,JSON.stringify(v)+'\n');
+function render(index) {
+  const lines=[];
+  const ids=new Set();
+  for (const m of index) {
+    metadata(m);
+    check(!ids.has(m.id));
+    ids.add(m.id);
+    if (m.hidden) continue;
+    const level=read('levels/'+m.id+'.json');
+    check(hash(JSON.stringify(level))===m.digest);
+    for(const k of ['title','desc','author','song','length']) check(m[k]===level[k]);
+    geometry(level.data);
+    const line=[m.id,m.title,m.author,m.desc,m.song,m.length].join('|');
+    lines.push(line);
+    fs.writeFileSync('levels/'+m.id+'.gd1',line+'|'+level.data+'\n');
+  }
+  fs.writeFileSync('levels/catalog.txt',lines.join('\n')+'\n');
+}
+
+export function decode(body,author) {
+  check(typeof body==='string' && body.length<65000);
+  const match=/^GD1v1 ([A-Za-z0-9+/]+={0,2})$/.exec(body.trim());
+  check(match);
+  const plain=inflateSync(Buffer.from(match[1],'base64'),{maxOutputLength:98600});
+  check(plain.every(c=>c>=32 && c<127));
+  const fields=plain.toString('ascii').split('|');
+  check(fields.length===5);
+  const [title,desc,song,length,data]=fields;
+  const level={title,author:author.slice(0,23),desc,song,length,data};
+  const digest=hash(JSON.stringify(level));
+  const id=String(10000+parseInt(digest.slice(0,12),16)%99990000);
+  const m={id,title,author:level.author,desc,song,length,digest};
+  metadata(m);
+  geometry(data);
+  return {m,level};
+}
+
+export function publish(issue) {
+  check(!issue.pull_request && Number.isSafeInteger(issue.number) && issue.number>0);
+  const {m,level}=decode(issue.body,issue.user.login);
+  const index=read(indexPath);
+  const existing=index.find(row=>row.id===m.id || row.issue===issue.number);
+  if(existing) check(existing.digest===m.digest && !existing.hidden);
+  else {
+    const day=new Date().toISOString().slice(0,10);
+    check(index.length<2000 && index.filter(r=>r.day===day && r.author===m.author).length<10);
+    const path='levels/'+m.id+'.json';
+    check(!fs.existsSync(path) && !fs.existsSync('levels/'+m.id+'.gd1'));
+    write(path,level);
+    index.unshift({...m,day,issue:issue.number});
+  }
+  render(index);
+  write(indexPath,index);
+  fs.writeFileSync('level-id.txt',m.id);
+  return m.id;
+}
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+  if(process.argv[2]==='--rebuild') render(read(indexPath));
+  else if(process.argv[2]==='--inspect') {
+    const {m}=decode(fs.readFileSync(process.argv[3],'utf8'),'Preview');
+    console.log(JSON.stringify(m,null,2));
+  } else {
+    const event=read(process.env.GITHUB_EVENT_PATH);
+    check(event.action==='created' && event.comment.user.id===315025075 &&
+      event.comment.author_association==='OWNER' && event.comment.body==='/publish' &&
+      event.repository.full_name==='OtterGamingGH/VitaGDPS-1p0-LEVELDATA');
+    console.log('Published level',publish(event.issue));
+  }
+}

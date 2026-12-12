@@ -1,8 +1,4 @@
-node_modules/
-.wrangler/
-.dev.vars*
-.env*
-cloud.txt
-private/
+level-id.txt
+github-token.txt
 *.pem
-__pycache__/
+*.env

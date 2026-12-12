@@ -1,39 +1,23 @@
-# VitaGDPS 1.0 level catalog
+# VitaGDPS 1.0
 
-A public catalog for the Geometry Dash 1.0 Vita loader version 01.05. Levels stay available after the creator goes offline. The Worker accepts HTTPS requests and stores validated levels in this repository. No relay or peer connection is used.
+A GitHub-only catalog for the GD1 Vita loader 01.06. The Vita reads this repository over HTTPS. Levels remain available while their creators are offline. No separate server, relay, Cloudflare account or client configuration is required for downloads.
 
-Test the catalog with **Sky Run**, a one-block demonstration level with ID `34431234`.
+## Play
 
-## Install on Vita
+Keep your existing ux0:data/GD1 files. Install version 01.06, open the editor menu and use Search. Try **Sky Run** or ID **34431234**. Most Recent lists the published catalog. Use Get It to download. Quick searches share one catalog. Rankings, difficulty filtering and ratings are not implemented. Empty results can display the game's original connection error. GitHub caching and in-game caching can delay updates.
 
-Install the VPK over GDAS00001. Keep the existing GD1 data and back up your saves. Copy the operator-provided cloud.txt to ux0:data/GD1/cloud.txt and restart. SELECT shows configuration status. A URL alone allows browsing and downloading. A second line containing an individual creator code enables Share Level. Keep that file private.
+## Submit a level
 
-Open Search and enter a title or ID. Most Recent lists the catalog. Use Get It to download. To publish, name and verify a level and use Share Level. The level, description and assigned creator name become public in Git history. An empty result can display the game's original connection error. Search results can remain cached in the game. Try a different query or relaunch.
+1. Name, create and verify your level. Use Share Level. The Vita writes a submission text file in ux0:data/GD1/. Press SELECT to see its filename and status. The game's upload screen may show an error because it has no pending-review state. Your local export is separate from publication.
+2. Copy the file to your computer. [Open a level issue](https://github.com/OtterGamingGH/VitaGDPS-1p0-LEVELDATA/issues/new). Use the level name as the issue title and paste the entire single line starting with GD1v1 into the body. Do not wrap it in Markdown or attach it as a file.
+3. Wait for review. The issue and its contents are public. The published author is your GitHub login, truncated to 23 characters. No APK, device ID, saves or passwords are needed.
 
-## Deploy once as the repository owner
+The repository owner can optionally submit issues directly from a personal Vita using a fine-grained GitHub token restricted to just this repository with **Issues read and write** and no Contents write access. Put that token alone in ux0:data/GD1/github-token.txt. It is stored as plain text. Never share that file, put it in a VPK, or give the token to players. Remove it to disable direct submission. A submission never grants publication rights.
 
-1. Use a computer with Python 3.10+, Node.js 24 and npm. Set up a workers.dev subdomain in your Cloudflare account. The script deploys the Worker named vitagdps-1p0. Check that name is available in your account.
-2. [Create a fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) limited to **OtterGamingGH/VitaGDPS-1p0-LEVELDATA**. Choose Only select repositories and grant Contents read and write. Leave workflow and administration permissions off. Use an expiration date. GitHub token permissions cover the selected repository, so protect the token.
-3. From the project root run the following. Inspect the script before entering a secret. The script opens Cloudflare login, asks for the token in a hidden local prompt, deploys the Worker and creates the first creator code.
+## Review and publish
 
-   ```sh
-   cd worker
-   python3 setup.py
-   ```
+Only the repository owner can trigger publication. Review the issue first. To preview the metadata, copy its body into a text file and run `node publish.mjs --inspect submission.txt` with Node.js 22 or newer. Comment exactly `/publish` on the issue to run the GitHub Actions workflow. The workflow uses the issue snapshot from the comment event, checks the syntax and size, commits only level files and closes the issue with the assigned ID. Look at the Actions tab if it stays open. If two jobs race, retry the failed one. No forced pushes are used.
 
-4. Copy the private file printed by setup to the creator's Vita. The file at ~/.vitagdps-1p0/cloud.txt contains just the URL and can be shared with readers. Never distribute the entire configuration folder. Back it up privately and manage creators from this same computer.
-5. Check GET /health for configuration, then test POST /search against GitHub using the deployed origin. The health endpoint alone does not test repository permissions.
+Only the built-in Actions token needs Contents write and Issues write. Repository Actions and branch policies must allow those operations. No long-lived write token belongs on the console. To delist a level set hidden to true in its index.json entry, run `node publish.mjs --rebuild` and commit the updated levels folder. Public Git history and previous downloads remain visible.
 
-   ```sh
-   curl -fsS "$(head -1 ~/.vitagdps-1p0/cloud.txt)/search" --data-raw '0|'
-   ```
-
-Use `python3 setup.py invite` for another creator, `python3 setup.py rotate` to replace a leaked code, or `python3 setup.py revoke` to block uploads from one code. Rerun deploy to replace the GitHub token. The active creator hashes are kept in the CREATORS Worker secret. Losing the local registry and redeploying resets the creator list. The GitHub token is passed via a temporary secrets file and stored as GH_TOKEN in Cloudflare.
-
-## Moderation and limits
-
-- The Worker accepts only search, download and publish operations. Clients cannot choose the branch, file path, commit message or author name. Levels have content-derived numeric IDs. Repeating an upload returns the same ID. Conflicts fail without forcing the branch. Retry once after a conflict.
-- To delist a level, set `"hidden":true` on its entry in levels/index.json. Keep the entry to reserve its ID. Public files, Git history and previous downloads remain visible. Delete the file separately if needed. The Worker catalog can take 20 seconds to refresh.
-- Uploads require an individual code. Limits are four upload attempts per minute per IP and per code at each Cloudflare location, ten accepted levels per creator per UTC day and 100 total per UTC day. Reads are limited to 60 per IP per minute per location. GitHub API limits still apply. The 2,000 entry catalog is intended for a small community.
-- Only simple 1.0 levels with the seven standard settings, up to 5,000 objects and 96 KiB of geometry are accepted. Syntax checks do not prove playability. The Worker cannot independently verify a completion. There are no ratings, difficulty filters, account services or leaderboards.
-- Test with `node worker/test.mjs`. Tests use simulated GitHub responses and never write live data. The mock TLS listener is only for local development.
+The catalog supports 2,000 entries, 10 new publications per author per UTC day, seven standard GD 1.0 settings, up to 5,000 objects, 96 KiB of geometry and under 65,000 characters per submission. Validation does not prove that a level is safe or playable. Review untrusted contributions carefully. The GitHub issue queue can still receive spam.

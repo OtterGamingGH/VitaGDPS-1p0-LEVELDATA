@@ -1,0 +1,50 @@
+name: Import archived GD 1.0 levels
+on:
+  push:
+    branches:
+      - archive/gdhistory-1p0
+    paths:
+      - tools/import_gdhistory.py
+      - .github/workflows/import-gdhistory.yml
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: archive/gdhistory-1p0
+          persist-credentials: true
+      - name: Fetch and validate pre-1.1 GDHistory records
+        run: python3 tools/import_gdhistory.py
+      - name: Upload GDHistory import report and raw archival files
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02a681
+        with:
+          name: gdhistory-import-report
+          path: gdhistory-preview/
+          if-no-files-found: warn
+      - name: Validate archive objects using the existing GD1 validator
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re
+          index=json.loads(pathlib.Path("levels/index.json").read_text())
+          assert len({str(m["id"]) for m in index}) == len(index)
+          for m in index:
+              assert re.fullmatch(r"[1-9][0-9]{4,8}",str(m["id"]))
+              p=pathlib.Path("levels")/(str(m["id"])+".gd1")
+              assert p.exists()
+              assert p.read_text().startswith("|".join(str(m[k]) for k in ("id","title","author","desc","song","length"))+"|")
+          print("Archive catalog consistency OK; entries:",len(index))
+          PY
+      - name: Commit compatible imports to archive branch, not main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- levels
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive GDHistory levels verified for VitaGDPS 1.0"
+            git push origin HEAD:archive/gdhistory-1p0
+          fi

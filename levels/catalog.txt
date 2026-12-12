@@ -1,9 +1,9 @@
-261212003|stereo madness v2|MrArchiver|Original by Neptune. Converted to GD 1.0 (untested)|0|3
-261212004|Back on Track v2|MrArchiver|Original by Neptune. GD 1.0 conversion. Adjusted ending|1|3
-261212005|Polargeist v2|MrArchiver|Original by Neptune. Converted to GD 1.0 (untested)|2|3
-261212006|Dry out v2|MrArchiver|Original by Neptune. Converted to GD 1.0 (untested)|3|3
-261212007|Base After Base v2|MrArchiver|Original by Neptune. Converted to GD 1.0 (untested)|4|3
-261212008|Cant let go v2|MrArchiver|Original by Neptune. GD 1.0 conversion. Adjusted ending|5|3
-261212009|Jumper v2|MrArchiver|Original by Neptune. Converted to GD 1.0 (untested)|6|3
+261212003|stereo madness v2|IIINePtunEIII|GD 1.0 conversion. Tested.|0|3
+261212004|Back on Track v2|IIINePtunEIII|GD 1.0 conversion. Tested.|1|3
+261212005|Polargeist v2|IIINePtunEIII|GD 1.0 conversion. Tested.|2|3
+261212006|Dry out v2|IIINePtunEIII|GD 1.0 conversion. Tested.|3|3
+261212007|Base After Base v2|IIINePtunEIII|GD 1.0 conversion. Tested.|4|3
+261212008|Cant let go v2|IIINePtunEIII|GD 1.0 conversion. Tested.|5|3
+261212009|Jumper v2|IIINePtunEIII|GD 1.0 conversion. Tested.|6|3
 261212002|Michi Tribute|OtterGamingGH|FOR MICHIGUN!|6|1
-261212001|Level Easy|MrArchiver|Original by Cody|0|3
+261212001|Level Easy|Cody|Original by Cody|0|3

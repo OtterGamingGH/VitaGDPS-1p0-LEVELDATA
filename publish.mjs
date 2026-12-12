@@ -66,7 +66,10 @@ function render(index) {
     check(hash(JSON.stringify(level))===m.digest);
     for(const k of ['title','desc','author','song','length']) check(m[k]===level[k]);
     geometry(level.data);
-    const line=[m.id,m.title,m.author,m.desc,m.song,m.length].join('|');
+    const author=m.displayAuthor ?? m.author;
+    const description=m.displayDescription ?? m.desc;
+    check(safe(author,23) && safe(description,127));
+    const line=[m.id,m.title,author,description,m.song,m.length].join('|');
     lines.push(line);
     const votes=Object.values(m.votes || {});
     const likes=votes.filter(v=>v.like).length;

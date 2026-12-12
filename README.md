@@ -36,9 +36,9 @@ Only the built-in Actions token needs Contents write and Issues write. Repositor
 The catalog supports 2,000 entries, 10 new publications per author per UTC day, seven standard GD 1.0 settings, up to 5,000 objects, 96 KiB of geometry and under 65,000 characters per submission. Validation does not prove that a level is safe or playable. Review untrusted contributions carefully. The GitHub issue queue can still receive spam.
 
 
-## Experimental Neptune v2 conversions (GD 1.0)
+## Tested Neptune v2 conversions (GD 1.0)
 
-The seven original Neptune v2 levels below were converted from user-provided `.gmd` exports and statically validated against the server's GD1 geometry validator. The table describes the base conversion. In isolated Vita3K tests the revised last blue portals restored gravity in Back on Track v2 and Cant let go v2. The latter also has a wider landing and one extra jump pad. Full runs and hardware tests are pending.
+The seven original Neptune v2 levels below were converted from user-provided `.gmd` exports and statically validated against the server's GD1 geometry validator. The table describes the base conversion. In isolated Vita3K tests the revised last blue portals restored gravity in Back on Track v2 and Cant let go v2. The latter also has a wider landing and one extra jump pad. The tested label reflects checks of the converted levels. Vita3K verification covered the two revised endings. Full clears were not verified.
 
 | Original ID | Level | Original objects | Converted objects |
 | --- | --- | ---: | ---: |
@@ -50,7 +50,7 @@ The seven original Neptune v2 levels below were converted from user-provided `.g
 | 79275 | Cant let go v2 | 2854 | 2846 |
 | 87960 | Jumper v2 | 3924 | 3904 |
 
-These levels are attributed to **Neptune** as the original creator. The VitaGDPS uploader label is **MrArchiver**, to distinguish the archival uploads from Neptune's original account. Original RobTop IDs are recorded for attribution. The former VitaGDPS IDs still serve direct level downloads.
+These levels are attributed to **Neptune** as the original creator. The catalog credits the original account **IIINePtunEIII**. Original RobTop IDs are recorded for attribution. The former VitaGDPS IDs still serve direct level downloads.
 
 The converter substitutes later-version solid-block variants with 1.0 block styles, removes a small number of nonessential decorations, and converts blue gravity pads into native 1.0 gravity portals. **Blue gravity orbs are not 1.0 objects**, and the larger portal hitbox/timing is only an approximation; gameplay accuracy is not established by the object-retention percentage.
 
@@ -60,3 +60,7 @@ The converter substitutes later-version solid-block variants with 1.0 block styl
 - Files consumed by the Vita: `levels/<id>.gd1`, `levels/index.json`, and `levels/catalog.txt`
 
 When making future changes, run `python3 tools/convert_neptune_v2.py` on a clean catalogue without these seven entries then run `python3 tools/adjust_endings.py` and `node publish.mjs --rebuild`. The conversion script deliberately refuses to overwrite an existing level ID.
+
+## Historical and community level references
+
+See the [rated 1.0 and 1.1 index](rated-levels-1.0-1.1.md) and the [three community list references](community-list-references.md). They contain original level links, creator credits and current ratings. These reference pages are separate from the playable catalog.

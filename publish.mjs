@@ -39,6 +39,18 @@ export function geometry(s) {
 const indexPath='levels/index.json';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const write=(p,v)=>fs.writeFileSync(p,JSON.stringify(v)+'\n');
+// IDs fit the original Android client's nine-digit limit. UTC dates use
+// YYMMDD followed by a three-digit daily sequence.
+function nextId(index, day) {
+  check(/^20[1-9][0-9]-[0-9]{2}-[0-9]{2}$/.test(day));
+  const prefix=day.slice(2).replaceAll('-','');
+  const used=new Set(index.flatMap(row=>[row.id,row.legacyId]));
+  for(let n=1;n<=999;n++) {
+    const id=prefix+String(n).padStart(3,'0');
+    if(!used.has(id)) return id;
+  }
+  throw Error("No IDs left for "+day);
+}
 function render(index) {
   const lines=[], stats=[];
   const ids=new Set();
@@ -46,7 +58,10 @@ function render(index) {
     metadata(m);
     check(!ids.has(m.id));
     ids.add(m.id);
-    if (m.hidden) continue;
+    if (m.hidden) {
+      if (m.legacyId) fs.rmSync('levels/'+m.legacyId+'.gd1',{force:true});
+      continue;
+    }
     const level=read('levels/'+m.id+'.json');
     check(hash(JSON.stringify(level))===m.digest);
     for(const k of ['title','desc','author','song','length']) check(m[k]===level[k]);
@@ -61,6 +76,10 @@ function render(index) {
     const difficulty=m.difficulty || (ratings.length ? Math.round(sum/ratings.length) : 0);
     stats.push([line,difficulty,downloads,likes,ratings.length,sum].join('|'));
     fs.writeFileSync('levels/'+m.id+'.gd1',line+'|'+level.data+'\n');
+    if (m.legacyId) {
+      check(numeric(m.legacyId) && !index.some(row=>row.id===m.legacyId));
+      fs.writeFileSync('levels/'+m.legacyId+'.gd1',m.legacyId+line.slice(m.id.length)+'|'+level.data+'\n');
+    }
   }
   fs.writeFileSync('levels/browse.txt',stats.join('\n')+'\n');
   fs.writeFileSync('levels/catalog.txt',lines.join('\n')+'\n');
@@ -77,9 +96,8 @@ export function decode(body,author) {
   const [title,desc,song,length,data]=fields;
   const level={title,author:author.slice(0,23),desc,song,length,data};
   const digest=hash(JSON.stringify(level));
-  const id=String(10000+parseInt(digest.slice(0,12),16)%99990000);
-  const m={id,title,author:level.author,desc,song,length,digest};
-  metadata(m);
+  const m={title,author:level.author,desc,song,length,digest};
+  metadata({...m,id:"10000"});
   geometry(data);
   return {m,level};
 }
@@ -89,11 +107,14 @@ export function publish(issue) {
   check(issue.user?.type==='User' && Number.isSafeInteger(issue.user.id) && issue.user.id>0);
   const {m,level}=decode(issue.body,issue.user.login);
   const index=read(indexPath);
-  const existing=index.find(row=>row.id===m.id || row.issue===issue.number);
+  const existing=index.find(row=>row.digest===m.digest || row.issue===issue.number);
   if(existing) check(existing.digest===m.digest && !existing.hidden);
   else {
     const day=new Date().toISOString().slice(0,10);
     check(index.length<2000 && index.filter(r=>r.day===day && (r.userId==null ? r.author===m.author : r.userId===issue.user.id)).length<10);
+    const uploadDate=new Date(issue.created_at).toISOString().slice(0,10);
+    m.id=nextId(index,uploadDate);
+    m.uploadDate=uploadDate;
     const path='levels/'+m.id+'.json';
     check(!fs.existsSync(path) && !fs.existsSync('levels/'+m.id+'.gd1'));
     write(path,level);
@@ -101,8 +122,9 @@ export function publish(issue) {
   }
   render(index);
   write(indexPath,index);
-  fs.writeFileSync('level-id.txt',m.id);
-  return m.id;
+  const id=existing?.id ?? m.id;
+  fs.writeFileSync('level-id.txt',id);
+  return id;
 }
 function recordActivity(event) {
   const {issue, sender}=event;
@@ -113,7 +135,7 @@ function recordActivity(event) {
   check(match);
   const [,id,activity]=match;
   const index=read(indexPath);
-  const level=index.find(m=>m.id===id && !m.hidden);
+  const level=index.find(m=>(m.id===id || m.legacyId===id) && !m.hidden);
   check(level);
   level.votes ??= {};
   const user=String(sender.id);
@@ -122,7 +144,7 @@ function recordActivity(event) {
   else vote[activity]=true;
   render(index);
   write(indexPath,index);
-  fs.writeFileSync('level-id.txt',id);
+  fs.writeFileSync('level-id.txt',level.id);
 }
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {

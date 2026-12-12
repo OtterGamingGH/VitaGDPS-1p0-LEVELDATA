@@ -6,13 +6,17 @@ A GitHub-only catalog for VitaGDPS-1p0. The Vita reads this repository over HTTP
 
 ## Play
 
-Keep your existing ux0:data/vitagdps files. Install VitaGDPS-1p0, open the editor menu and use Search. Try **Level Easy** or ID **11940**. Most Recent lists the published catalog. Use Get It to download. Quick searches share one catalog. Rankings and difficulty filters remain unavailable. Empty results can display the game's original connection error. GitHub caching and in-game caching can delay updates.
+Keep your existing ux0:data/vitagdps files. Install VitaGDPS-1p0, open the editor menu and use Search. Try **Level Easy** or ID **261212001**. Most Recent lists the published catalog. Use Get It to download. Quick searches share one catalog. Rankings and difficulty filters remain unavailable. Empty results can display the game's original connection error. GitHub caching and in-game caching can delay updates.
 
 ## Player activity
 
 Likes and difficulty votes use the same token as submissions. Each action opens a **public issue** linked to your GitHub account. Adding an empty `ux0:data/vitagdps/count-downloads.txt` also reports successful downloads publicly when a token is present. Delete that file to stop reporting. Anonymous downloads remain available and uncounted.
 
 The workflow accepts issue bodies such as `VITA1 11940 like`, `VITA1 11940 rating 2` and `VITA1 11940 download`. Each account counts once per level for each activity. A new vote replaces the old rating. These are self-reported counts. The last five fields of [browse.txt](levels/browse.txt) are difficulty, downloads, likes, vote count and rating sum. Difficulty goes from 1 (Easy) to 5 (Insane). Assigned ratings take priority over the rounded community average. Michi Tribute is Harder by author request.
+
+## Level IDs
+
+Catalog IDs use `YYMMDDNNN`. The first six digits are the upload date on VitaGDPS in UTC and the last three distinguish uploads from the same day. Archived entries use the date they first appeared in this repository. For new submissions, the date comes from the creation time of the GitHub issue. Search the catalog by level name or current ID. Old direct download URLs and votes using old IDs remain supported.
 
 ## Submit a level
 
@@ -46,7 +50,7 @@ The seven original Neptune v2 levels below were converted from user-provided `.g
 | 79275 | Cant let go v2 | 2854 | 2846 |
 | 87960 | Jumper v2 | 3924 | 3904 |
 
-These levels are attributed to **Neptune** as the original creator. The VitaGDPS uploader label is **MrArchiver**, to distinguish the archival uploads from Neptune's original account. Original IDs are retained for searching.
+These levels are attributed to **Neptune** as the original creator. The VitaGDPS uploader label is **MrArchiver**, to distinguish the archival uploads from Neptune's original account. Original RobTop IDs are recorded for attribution. The former VitaGDPS IDs still serve direct level downloads.
 
 The converter substitutes later-version solid-block variants with 1.0 block styles, removes a small number of nonessential decorations, and converts blue gravity pads into native 1.0 gravity portals. **Blue gravity orbs are not 1.0 objects**, and the larger portal hitbox/timing is only an approximation; gameplay accuracy is not established by the object-retention percentage.
 

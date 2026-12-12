@@ -1,0 +1,53 @@
+name: Convert supplied Neptune v2 levels for GD 1.0
+on:
+  push:
+    branches:
+      - feature/neptune-v2-1p0-conversions
+    paths:
+      - .github/workflows/convert-neptune-v2.yml
+      - tools/convert_neptune_v2.py
+      - sources/neptune-v2/**
+permissions: {}
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: feature/neptune-v2-1p0-conversions
+      - name: Confirm supplied GMD exports preserved byte-for-byte
+        shell: bash
+        run: |
+          cat > /tmp/expected_sha256 <<'HASHES'
+          911121fb82d9f16003af6a24cbe7195868c119b6eb65d13fde9922473b2a15f6  sources/neptune-v2/59767.gmd
+          6e73a9a9ce58b1639a9eb4d6edf221b76d1150163e7e22021a2c258162  sources/neptune-v2/61982.gmd
+          2860adc799f64b8d27ddf5aa61a31d2a1386ecacf05f79c027bce5a2044e8a05  sources/neptune-v2/65106.gmd
+          3730daa199ae209b250c0b796901f15957e43e7012b8c1056d14b90df52abd69  sources/neptune-v2/71485.gmd
+          34c4321cd19ae98f7aa72d3b5fc31bbd7e5dd8f610c337cbeaafa3bdb7338e28  sources/neptune-v2/77879.gmd
+          2451820ff77f55dcc765698b00d2986e5b4a2c23739fdb9c4f52028f4436f02a  sources/neptune-v2/79275.gmd
+          4d52e40c44302f436820f9fb1757e3bb13d970194660dca54d2a48715b94c279  sources/neptune-v2/87960.gmd
+          HASHES
+          sha256sum -c /tmp/expected_sha256
+      - name: Convert the seven Neptune v2 levels
+        run: python3 tools/convert_neptune_v2.py
+      - name: Validate geometry, metadata hashes, object counts, and rebuild catalogue
+        run: node publish.mjs --rebuild
+      - name: Save independent conversion report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02a681
+        with:
+          name: neptune-v2-static-conversion-report
+          path: conversion-reports/neptune-v2.json
+          if-no-files-found: warn
+      - name: Commit only validated conversions to the feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- levels conversion-reports
+          if ! git diff --cached --quiet; then
+            git commit -m "Add 7 statically validated Neptune v2 GD1 conversions"
+            git push origin HEAD:feature/neptune-v2-1p0-conversions
+          fi

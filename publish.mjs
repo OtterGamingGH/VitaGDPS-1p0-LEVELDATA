@@ -40,7 +40,7 @@ const indexPath='levels/index.json';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const write=(p,v)=>fs.writeFileSync(p,JSON.stringify(v)+'\n');
 function render(index) {
-  const lines=[];
+  const lines=[], stats=[];
   const ids=new Set();
   for (const m of index) {
     metadata(m);
@@ -53,8 +53,16 @@ function render(index) {
     geometry(level.data);
     const line=[m.id,m.title,m.author,m.desc,m.song,m.length].join('|');
     lines.push(line);
+    const votes=Object.values(m.votes || {});
+    const likes=votes.filter(v=>v.like).length;
+    const downloads=votes.filter(v=>v.download).length;
+    const ratings=votes.map(v=>v.rating).filter(Boolean);
+    const sum=ratings.reduce((a,b)=>a+b,0);
+    const difficulty=m.difficulty || (ratings.length ? Math.round(sum/ratings.length) : 0);
+    stats.push([line,difficulty,downloads,likes,ratings.length,sum].join('|'));
     fs.writeFileSync('levels/'+m.id+'.gd1',line+'|'+level.data+'\n');
   }
+  fs.writeFileSync('levels/browse.txt',stats.join('\n')+'\n');
   fs.writeFileSync('levels/catalog.txt',lines.join('\n')+'\n');
 }
 
@@ -95,6 +103,27 @@ export function publish(issue) {
   fs.writeFileSync('level-id.txt',m.id);
   return m.id;
 }
+function recordActivity(event) {
+  const {issue, sender}=event;
+  check(event.action==='opened' && !issue.pull_request &&
+    issue.user.type==='User' && sender.id===issue.user.id &&
+    Number.isSafeInteger(sender.id) && sender.id>0);
+  const match=/^VITA1 ([1-9][0-9]{4,8}) (download|like|rating [1-5])$/.exec(issue.body.trim());
+  check(match);
+  const [,id,activity]=match;
+  const index=read(indexPath);
+  const level=index.find(m=>m.id===id && !m.hidden);
+  check(level);
+  level.votes ??= {};
+  const user=String(sender.id);
+  const vote=level.votes[user] ??= {};
+  if (activity.startsWith('rating ')) vote.rating=Number(activity.at(-1));
+  else vote[activity]=true;
+  render(index);
+  write(indexPath,index);
+  fs.writeFileSync('level-id.txt',id);
+}
+
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   if(process.argv[2]==='--rebuild') render(read(indexPath));
   else if(process.argv[2]==='--inspect') {
@@ -102,6 +131,11 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
     console.log(JSON.stringify(m,null,2));
   } else {
     const event=read(process.env.GITHUB_EVENT_PATH);
+    if(event.repository.full_name==='OtterGamingGH/VitaGDPS-1p0-LEVELDATA' &&
+       event.action==='opened' && event.issue.body?.startsWith('VITA1 ')) {
+      recordActivity(event);
+      process.exit(0);
+    }
     const isOwner = (entry) => entry?.author_association === 'OWNER' &&
       entry?.user?.id === 315025075;
     const automatic = event.action === 'opened' && isOwner(event.issue);

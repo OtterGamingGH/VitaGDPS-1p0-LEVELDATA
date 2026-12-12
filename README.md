@@ -64,3 +64,5 @@ When making future changes, run `python3 tools/convert_neptune_v2.py` on a clean
 ## Historical and community level references
 
 See the [rated 1.0 and 1.1 index](rated-levels-1.0-1.1.md) and the [three community list references](community-list-references.md). They contain original level links, creator credits and current ratings. These reference pages are separate from the playable catalog.
+
+The [map-pack compatibility screen](map-pack-compatibility.md) covers all 65 packs. The [list compatibility screen](list-compatibility.md) covers the three community lists and the rated 1.0 and 1.1 collections. The reports link to original levels and explain the compatibility checks.

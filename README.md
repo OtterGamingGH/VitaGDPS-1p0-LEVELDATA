@@ -1,10 +1,10 @@
-# VitaGDPS 1p1
+# VitaGDPS-1p1
 
-A GitHub-only catalog for the GD1 Vita loader 01.11. The Vita reads this repository over HTTPS. Levels remain available while their creators are offline. No separate server, relay, Cloudflare account or client configuration is required for downloads.
+A GitHub-only catalog for VitaGDPS-1p1. The Vita reads this repository over HTTPS. Levels remain available while their creators are offline. No separate server, relay, Cloudflare account or client configuration is required for downloads.
 
 ## Play
 
-Keep your existing ux0:data/GD1 files. Install version 01.11, open the editor menu and use Search. Try **Sky Run** or ID **34431234**. Most Recent lists the published catalog. Use Get It to download. Quick searches share one catalog. Rankings, difficulty filtering and ratings are not implemented. Empty results can display the game's original connection error. GitHub caching and in-game caching can delay updates.
+Keep your existing ux0:data/GD1 files. Install VitaGDPS-1p1, open the editor menu and use Search. Try **Sky Run** or ID **34431234**. Most Recent lists the published catalog. Use Get It to download. Quick searches share one catalog. Rankings, difficulty filtering and ratings are not implemented. Empty results can display the game's original connection error. GitHub caching and in-game caching can delay updates.
 
 ## Submit a level
 

@@ -1,0 +1,15 @@
+name = "vitagdps-1p0"
+main = "worker.mjs"
+compatibility_date = "2025-11-01"
+workers_dev = true
+preview_urls = false
+
+[[ratelimits]]
+name = "READS"
+namespace_id = "17201"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "WRITES"
+namespace_id = "17202"
+simple = { limit = 4, period = 60 }

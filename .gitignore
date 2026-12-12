@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+cloud.txt
+private/
+*.pem
+__pycache__/

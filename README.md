@@ -24,3 +24,29 @@ GitHub Actions validates and publishes submissions opened by the repository owne
 Only the built-in Actions token needs Contents write and Issues write. Repository Actions and branch policies must allow those operations. The Vita does not need Contents write access to this repository. To delist a level set hidden to true in its index.json entry, run `node publish.mjs --rebuild` and commit the updated levels folder. Public Git history and previous downloads remain visible.
 
 The catalog supports 2,000 entries, 10 new publications per author per UTC day, seven standard GD 1.0 settings, up to 5,000 objects, 96 KiB of geometry and under 65,000 characters per submission. Validation does not prove that a level is safe or playable. Review untrusted contributions carefully. The GitHub issue queue can still receive spam.
+
+
+## Experimental Neptune v2 conversions (GD 1.0)
+
+The seven original Neptune v2 levels below were converted from user-provided `.gmd` exports and statically validated against the server's GD1 geometry validator. **They have NOT been tested on Vita hardware or Vita3K; gameplay may need further fixes.**
+
+| Original ID | Level | Original objects | Converted objects |
+| --- | --- | ---: | ---: |
+| 59767 | stereo madness v2 | 2539 | 2533 |
+| 61982 | Back on Track v2 | 2104 | 2098 |
+| 65106 | Polargeist v2 | 2002 | 1994 |
+| 71485 | Dry out v2 | 1984 | 1977 |
+| 77879 | Base After Base v2 | 2599 | 2593 |
+| 79275 | Cant let go v2 | 2854 | 2846 |
+| 87960 | Jumper v2 | 3924 | 3904 |
+
+These levels are attributed to **Neptune** as the original creator. The VitaGDPS uploader label is **MrArchiver**, to distinguish the archival uploads from Neptune's original account. Original IDs are retained for searching.
+
+The converter substitutes later-version solid-block variants with 1.0 block styles, removes a small number of nonessential decorations, and converts blue gravity pads into native 1.0 gravity portals. **Blue gravity orbs are not 1.0 objects**, and the larger portal hitbox/timing is only an approximation; gameplay accuracy is not established by the object-retention percentage.
+
+- Raw archives: [`sources/neptune-v2/`](sources/neptune-v2/)
+- Reproducible converter: [`tools/convert_neptune_v2.py`](tools/convert_neptune_v2.py)
+- Per-level conversion report: [`conversion-reports/neptune-v2.json`](conversion-reports/neptune-v2.json)
+- Files consumed by the Vita: `levels/<id>.gd1`, `levels/index.json`, and `levels/catalog.txt`
+
+When making future changes, run `python3 tools/convert_neptune_v2.py` on a clean catalogue without these seven entries and then `node publish.mjs --rebuild`. The conversion script deliberately refuses to overwrite an existing level ID.

@@ -52,7 +52,7 @@ function nextId(index, day) {
   throw Error("No IDs left for "+day);
 }
 function render(index) {
-  const lines=[], stats=[];
+  const lines=[], stats=[], totals=[];
   const ids=new Set();
   for (const m of index) {
     metadata(m);
@@ -74,6 +74,7 @@ function render(index) {
     const ratings=votes.map(v=>v.rating).filter(Boolean);
     const sum=ratings.reduce((a,b)=>a+b,0);
     const difficulty=m.difficulty || (ratings.length ? Math.round(sum/ratings.length) : 0);
+    totals.push({id:m.id,title:m.title,downloads,likes});
     stats.push([line,difficulty,downloads,likes,ratings.length,sum].join('|'));
     fs.writeFileSync('levels/'+m.id+'.gd1',line+'|'+level.data+'\n');
     if (m.legacyId) {
@@ -81,6 +82,7 @@ function render(index) {
       fs.writeFileSync('levels/'+m.legacyId+'.gd1',m.legacyId+line.slice(m.id.length)+'|'+level.data+'\n');
     }
   }
+  fs.writeFileSync('levels/stats.json',JSON.stringify(totals,null,2)+'\n');
   fs.writeFileSync('levels/browse.txt',stats.join('\n')+'\n');
   fs.writeFileSync('levels/catalog.txt',lines.join('\n')+'\n');
 }

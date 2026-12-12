@@ -10,7 +10,7 @@ Keep your existing ux0:data/vitagdps files. Install VitaGDPS-1p0, open the edito
 
 ## Player activity
 
-Likes and difficulty votes use the same token as submissions. Each action opens a **public issue** linked to your GitHub account. Adding an empty `ux0:data/vitagdps/count-downloads.txt` also reports successful downloads publicly when a token is present. Delete that file to stop reporting. Anonymous downloads remain available and uncounted.
+Likes and difficulty votes use the same token as submissions. Each action opens a **public issue** linked to your GitHub account. See [per-level totals](levels/stats.json) for public likes and downloads. GitHub Actions rebuilds this file from the saved votes in [index.json](levels/index.json). The updated loader records successful downloads locally and asks once before sharing downloads as public issues when a token is present. The choice is saved in `ux0:data/vitagdps/count-downloads.txt` (yes, including existing empty files) or `private-downloads.txt` (no). Remove both files to choose again. Anonymous downloads stay local.
 
 The workflow accepts issue bodies such as `VITA1 11940 like`, `VITA1 11940 rating 2` and `VITA1 11940 download`. Each account counts once per level for each activity. A new vote replaces the old rating. These are self-reported counts. The last five fields of [browse.txt](levels/browse.txt) are difficulty, downloads, likes, vote count and rating sum. Difficulty goes from 1 (Easy) to 5 (Insane). Assigned ratings take priority over the rounded community average. Michi Tribute is Harder by author request.
 

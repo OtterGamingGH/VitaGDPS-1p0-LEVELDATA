@@ -102,9 +102,13 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
     console.log(JSON.stringify(m,null,2));
   } else {
     const event=read(process.env.GITHUB_EVENT_PATH);
-    check(event.action==='created' && event.comment.user.id===315025075 &&
-      event.comment.author_association==='OWNER' && event.comment.body==='/publish' &&
-      event.repository.full_name==='OtterGamingGH/VitaGDPS-1p0-LEVELDATA');
+    const isOwner = (entry) => entry?.author_association === 'OWNER' &&
+      entry?.user?.id === 315025075;
+    const automatic = event.action === 'opened' && isOwner(event.issue);
+    const approved = event.action === 'created' && isOwner(event.comment) &&
+      event.comment.body === '/publish';
+    check(event.repository.full_name === 'OtterGamingGH/VitaGDPS-1p0-LEVELDATA' &&
+      (automatic || approved));
     console.log('Published level',publish(event.issue));
   }
 }

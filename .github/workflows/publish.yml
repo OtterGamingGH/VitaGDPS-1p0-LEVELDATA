@@ -1,5 +1,7 @@
-name: Publish reviewed GD1 level
+name: Publish VitaGDPS level
 on:
+  issues:
+    types: [opened]
   issue_comment:
     types: [created]
 permissions: {}
@@ -7,9 +9,16 @@ jobs:
   publish:
     if: >-
       github.event.issue.pull_request == null &&
-      github.event.comment.body == '/publish' &&
-      github.event.comment.author_association == 'OWNER' &&
-      github.event.comment.user.id == 315025075
+      (
+        (github.event_name == 'issues' &&
+          startsWith(github.event.issue.body, 'GD1v1 ') &&
+          github.event.issue.author_association == 'OWNER' &&
+          github.event.issue.user.id == 315025075) ||
+        (github.event_name == 'issue_comment' &&
+          github.event.comment.body == '/publish' &&
+          github.event.comment.author_association == 'OWNER' &&
+          github.event.comment.user.id == 315025075)
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:

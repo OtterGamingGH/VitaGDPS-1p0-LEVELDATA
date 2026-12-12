@@ -1,0 +1,257 @@
+[
+  {
+    "originalId": 59767,
+    "title": "stereo madness v2",
+    "sourceGameVersion": 18,
+    "sourceRevision": 11,
+    "originalObjects": 2539,
+    "convertedObjects": 2533,
+    "retentionPct": 99.76,
+    "replacements": {},
+    "removedVisuals": {
+      "54": 3,
+      "236": 3
+    },
+    "strippedProperties": {
+      "13": 2,
+      "14": 1
+    },
+    "padsToPortals": [],
+    "sourceSHA256": "911121fb82d9f16003af6a24cbe7195868c119b6eb65d13fde9922473b2a15f6",
+    "geometryBytes": 47195,
+    "testedInGame": false
+  },
+  {
+    "originalId": 61982,
+    "title": "Back on Track v2",
+    "sourceGameVersion": 18,
+    "sourceRevision": 12,
+    "originalObjects": 2104,
+    "convertedObjects": 2098,
+    "retentionPct": 99.71,
+    "replacements": {
+      "62>40": 5,
+      "67>11": 2,
+      "73>5": 8
+    },
+    "removedVisuals": {
+      "236": 3,
+      "54": 3
+    },
+    "strippedProperties": {
+      "13": 1
+    },
+    "padsToPortals": [
+      {
+        "x": 5025.0,
+        "y": 11.0,
+        "newY": "76",
+        "newObject": 11,
+        "requiresPlaytest": true
+      },
+      {
+        "x": 20715.0,
+        "y": 9.0,
+        "newY": "74",
+        "newObject": 11,
+        "requiresPlaytest": true
+      }
+    ],
+    "sourceSHA256": "6e73a9a9ce58b1639a9b5eea9eb4d6edf221b76d1150163e7e22021a2c258162",
+    "geometryBytes": 37284,
+    "testedInGame": false
+  },
+  {
+    "originalId": 65106,
+    "title": "Polargeist v2",
+    "sourceGameVersion": 18,
+    "sourceRevision": 6,
+    "originalObjects": 2002,
+    "convertedObjects": 1994,
+    "retentionPct": 99.6,
+    "replacements": {
+      "62>40": 6,
+      "83>1": 6,
+      "67>11": 1
+    },
+    "removedVisuals": {
+      "58": 1,
+      "236": 3,
+      "54": 3,
+      "59": 1
+    },
+    "strippedProperties": {
+      "13": 1
+    },
+    "padsToPortals": [
+      {
+        "x": 20895.0,
+        "y": 11.0,
+        "newY": "76",
+        "newObject": 11,
+        "requiresPlaytest": true
+      }
+    ],
+    "sourceSHA256": "2860adc799f64b8d27ddf5aa61a31d2a1386ecacf05f79c027bce5a2044e8a05",
+    "geometryBytes": 36341,
+    "testedInGame": false
+  },
+  {
+    "originalId": 71485,
+    "title": "Dry out v2",
+    "sourceGameVersion": 18,
+    "sourceRevision": 42,
+    "originalObjects": 1984,
+    "convertedObjects": 1977,
+    "retentionPct": 99.65,
+    "replacements": {
+      "83>1": 5,
+      "67>10": 1,
+      "67>11": 1
+    },
+    "removedVisuals": {
+      "236": 3,
+      "54": 3,
+      "110": 1
+    },
+    "strippedProperties": {
+      "14": 7,
+      "13": 1
+    },
+    "padsToPortals": [
+      {
+        "x": 11325.0,
+        "y": 287.0,
+        "newY": "222",
+        "newObject": 10,
+        "requiresPlaytest": true
+      },
+      {
+        "x": 11445.0,
+        "y": 3.0,
+        "newY": "68",
+        "newObject": 11,
+        "requiresPlaytest": true
+      }
+    ],
+    "sourceSHA256": "3730daa199ae209b250c0b796901f15957e43e7012b8c1056d14b90df52abd69",
+    "geometryBytes": 38519,
+    "testedInGame": false
+  },
+  {
+    "originalId": 77879,
+    "title": "Base After Base v2",
+    "sourceGameVersion": 10,
+    "sourceRevision": 17,
+    "originalObjects": 2599,
+    "convertedObjects": 2593,
+    "retentionPct": 99.77,
+    "replacements": {
+      "83>1": 16,
+      "67>11": 1,
+      "62>40": 7
+    },
+    "removedVisuals": {
+      "236": 3,
+      "54": 3
+    },
+    "strippedProperties": {
+      "13": 1
+    },
+    "padsToPortals": [
+      {
+        "x": 11205.0,
+        "y": 11.0,
+        "newY": "76",
+        "newObject": 11,
+        "requiresPlaytest": true
+      }
+    ],
+    "sourceSHA256": "34c4321cd19ae98f7aa72d3b5fc31bbd7e5dd8f610c337cbeaafa3bdb7338e28",
+    "geometryBytes": 47693,
+    "testedInGame": false
+  },
+  {
+    "originalId": 79275,
+    "title": "Cant let go v2",
+    "sourceGameVersion": 10,
+    "sourceRevision": 32,
+    "originalObjects": 2854,
+    "convertedObjects": 2846,
+    "retentionPct": 99.72,
+    "replacements": {
+      "96>7": 43,
+      "92>3": 2,
+      "95>6": 32,
+      "94>5": 899,
+      "91>2": 37,
+      "90>1": 19,
+      "67>10": 1,
+      "67>11": 2,
+      "103>39": 1
+    },
+    "removedVisuals": {
+      "236": 3,
+      "54": 3,
+      "67-cluster-duplicate": 2
+    },
+    "strippedProperties": {
+      "11": 1,
+      "14": 1,
+      "17": 1,
+      "13": 1
+    },
+    "padsToPortals": [
+      {
+        "x": 19845.0,
+        "y": 567.0,
+        "newY": "502",
+        "newObject": 10,
+        "requiresPlaytest": true
+      },
+      {
+        "x": 20223.0,
+        "y": 3.0,
+        "newY": "68",
+        "newObject": 11,
+        "requiresPlaytest": true
+      },
+      {
+        "x": 22951.0,
+        "y": 11.0,
+        "newY": "76",
+        "newObject": 11,
+        "requiresPlaytest": true
+      }
+    ],
+    "sourceSHA256": "2451820ff77f55dcc765698b00d2986e5b4a2c23739fdb9c4f52028f4436f02a",
+    "geometryBytes": 55395,
+    "testedInGame": false
+  },
+  {
+    "originalId": 87960,
+    "title": "Jumper v2",
+    "sourceGameVersion": 10,
+    "sourceRevision": 22,
+    "originalObjects": 3924,
+    "convertedObjects": 3904,
+    "retentionPct": 99.49,
+    "replacements": {
+      "94>5": 275
+    },
+    "removedVisuals": {
+      "58": 10,
+      "236": 3,
+      "54": 3,
+      "59": 2,
+      "50": 2
+    },
+    "strippedProperties": {
+      "13": 2
+    },
+    "padsToPortals": [],
+    "sourceSHA256": "4d52e40c44302f436820f9fb1757e3bb13d970194660dca54d2a48715b94c279",
+    "geometryBytes": 73381,
+    "testedInGame": false
+  }
+]

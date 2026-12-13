@@ -69,6 +69,6 @@
 261212006|Dry out v2|IIINePtunEIII|GD 1.0 conversion. Tested.|3|3|4|0|0|0|0
 261212007|Base After Base v2|IIINePtunEIII|GD 1.0 conversion. Tested.|4|3|4|0|0|0|0
 261212008|Cant let go v2|IIINePtunEIII|GD 1.0 conversion. Tested.|5|3|5|0|0|0|0
-261212009|Jumper v2|IIINePtunEIII|GD 1.0 conversion. Tested.|6|3|5|0|0|0|0
+261212009|Jumper v2|IIINePtunEIII|GD 1.0 conversion. Tested.|6|3|5|1|0|0|0
 261212002|Michi Tribute|OtterGamingGH|FOR MICHIGUN!|6|1|4|1|1|0|0
 261212001|Level Easy|Cody|Original by Cody|0|3|2|1|1|1|3
